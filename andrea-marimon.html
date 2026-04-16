@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrea Marimon – UGC Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-dark: #3a2210;
+    --brown-mid: #5c3317;
+    --brown-accent: #9b6b3a;
+    --beige: #e8d9c5;
+    --beige-light: #f5ede2;
+    --cream: #faf5ee;
+    --taupe: #b0a090;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--brown-dark);
+    color: var(--beige);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: var(--brown-dark);
+    border-bottom: 1px solid rgba(155,107,58,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--beige);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--beige);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-socials { display: flex; gap: 14px; align-items: center; }
+  .nav-socials a { color: var(--beige); opacity: 0.75; transition: opacity 0.2s; }
+  .nav-socials a:hover { opacity: 1; }
+  .nav-socials svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--beige);
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--brown-dark);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--beige);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+  .mobile-menu .close-btn {
+    position: absolute;
+    top: 22px; right: 28px;
+    background: none; border: none;
+    color: var(--beige);
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    padding-top: 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--brown-dark);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero-text { order: 1; }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brown-accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1px;
+    background: var(--brown-accent);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9;
+    font-weight: 900;
+    color: var(--beige);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-name .line2 { color: var(--brown-accent); }
+
+  .hero-tagline {
+    margin-top: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--beige);
+    opacity: 0.85;
+    line-height: 1.6;
+    max-width: 340px;
+  }
+
+  .hero-meta {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--taupe);
+    text-transform: uppercase;
+  }
+  .hero-meta svg { width: 14px; height: 14px; fill: var(--brown-accent); }
+
+  .hero-cta {
+    margin-top: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--brown-accent);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 14px 32px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .hero-cta:hover { background: #c08040; transform: translateY(-2px); }
+
+  .hero-image { order: 2; display: flex; justify-content: center; }
+
+  .hero-photo-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .hero-photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border: 1px solid rgba(155,107,58,0.3);
+    border-radius: 200px 200px 0 0;
+    z-index: 0;
+  }
+
+  .hero-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    border-radius: 180px 180px 0 0;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+    display: block;
+    background: var(--brown-mid);
+  }
+
+  /* placeholder for photo */
+  .photo-placeholder {
+    width: 100%;
+    border-radius: 180px 180px 0 0;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--brown-mid) 0%, var(--brown-dark) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--taupe);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .photo-placeholder svg { width: 40px; height: 40px; opacity: 0.4; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 40px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--brown-accent);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: var(--beige);
+    margin-bottom: 60px;
+  }
+
+  .divider {
+    width: 60px; height: 1px;
+    background: var(--brown-accent);
+    margin: 20px 0 50px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--brown-dark); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-photo-col { position: relative; }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 120px 120px 0 0;
+    display: block;
+    background: var(--brown-mid);
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: 30px;
+    right: -20px;
+    background: var(--brown-accent);
+    color: var(--cream);
+    padding: 18px 24px;
+    border-radius: 12px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .about-badge .big { font-size: 2rem; font-weight: 600; display: block; line-height: 1; }
+  .about-badge .small { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+
+  .about-text-col { padding-top: 20px; }
+
+  .about-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--beige);
+    margin-bottom: 30px;
+  }
+
+  .about-body {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--taupe);
+    margin-bottom: 40px;
+  }
+
+  .about-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .pill {
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(155,107,58,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--beige);
+    background: transparent;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .pill:hover { background: rgba(155,107,58,0.15); border-color: var(--brown-accent); }
+
+  .about-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .about-info-item .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brown-accent);
+    margin-bottom: 6px;
+  }
+  .about-info-item .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--beige);
+  }
+
+  /* ── NICHES ── */
+  #niches { background: var(--brown-mid); }
+
+  .niches-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .niche-card {
+    background: rgba(58,34,16,0.6);
+    border: 1px solid rgba(155,107,58,0.2);
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-align: center;
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+  }
+  .niche-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--brown-accent);
+    background: rgba(155,107,58,0.12);
+  }
+
+  .niche-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .niche-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--beige);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--brown-dark); }
+
+  .gallery-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .tab-btn {
+    padding: 9px 22px;
+    border-radius: 50px;
+    border: 1px solid rgba(155,107,58,0.35);
+    background: transparent;
+    color: var(--beige);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--brown-accent);
+    border-color: var(--brown-accent);
+    color: var(--cream);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 9/16;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    background: var(--brown-mid);
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+    display: block;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(58,34,16,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--beige);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* phone mockup style */
+  .phone-mockup {
+    border-radius: 28px;
+    border: 3px solid rgba(255,255,255,0.08);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  /* ── BRANDS ── */
+  #brands { background: var(--brown-mid); }
+
+  .brands-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-box {
+    background: rgba(58,34,16,0.5);
+    border: 1px solid rgba(155,107,58,0.2);
+    border-radius: 14px;
+    padding: 24px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    min-height: 90px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .brand-box:hover { border-color: var(--brown-accent); transform: scale(1.04); }
+
+  .brand-box span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--beige);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--brown-dark); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-text .big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--beige);
+    opacity: 0.85;
+    margin-bottom: 36px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: var(--beige);
+    font-size: 0.9rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .contact-item:hover { opacity: 1; }
+
+  .contact-item-icon {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(155,107,58,0.15);
+    border: 1px solid rgba(155,107,58,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-item-icon svg { width: 18px; height: 18px; fill: var(--brown-accent); }
+
+  .contact-form-col { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-field label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brown-accent);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(155,107,58,0.25);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--brown-accent);
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: var(--taupe); opacity: 0.5; }
+
+  .submit-btn {
+    align-self: flex-start;
+    background: var(--brown-accent);
+    color: var(--cream);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .submit-btn:hover { background: #c08040; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown-dark);
+    border-top: 1px solid rgba(155,107,58,0.15);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .foot-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--beige);
+    text-transform: uppercase;
+  }
+
+  footer .foot-copy {
+    font-size: 0.72rem;
+    color: var(--taupe);
+    letter-spacing: 0.05em;
+  }
+
+  footer .foot-socials { display: flex; gap: 16px; }
+  footer .foot-socials a { color: var(--beige); opacity: 0.6; transition: opacity 0.2s; }
+  footer .foot-socials a:hover { opacity: 1; }
+  footer .foot-socials svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .niches-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-socials { display: none; }
+    .hamburger { display: flex; }
+
+    section { padding: 70px 20px; }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      padding: 40px 20px 60px;
+      text-align: center;
+    }
+    .hero-text { order: 2; }
+    .hero-image { order: 1; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-tagline { max-width: 100%; margin-left: auto; margin-right: auto; }
+    .hero-meta { justify-content: center; }
+    .hero-cta { margin-left: auto; margin-right: auto; }
+    .hero-photo-wrap { max-width: 280px; margin: 0 auto; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-badge { right: 10px; bottom: 20px; }
+    .about-info-grid { grid-template-columns: 1fr 1fr; }
+
+    .niches-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+    .form-row { grid-template-columns: 1fr; }
+
+    footer { flex-direction: column; align-items: center; text-align: center; padding: 28px 20px; }
+
+    .section-title { font-size: clamp(2.2rem, 10vw, 3.5rem); }
+  }
+
+  @media (max-width: 480px) {
+    .hero-name { font-size: clamp(3rem, 13vw, 4.5rem); }
+    .niches-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Andrea Marimon</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#niches">Niches</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-socials">
+    <a href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="#" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+    </a>
+  </div>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">×</button>
+  <a href="#home" class="menu-link">Home</a>
+  <a href="#about" class="menu-link">About</a>
+  <a href="#niches" class="menu-link">Niches</a>
+  <a href="#gallery" class="menu-link">Gallery</a>
+  <a href="#brands" class="menu-link">Brands</a>
+  <a href="#contact" class="menu-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text fade-up">
+      <div class="hero-eyebrow">UGC Creator</div>
+      <h1 class="hero-name">
+        ANDREA<br>
+        <span class="line2">MARIMON</span>
+      </h1>
+      <p class="hero-tagline">Authentic content that builds<br>trust & drives sales</p>
+      <div class="hero-meta">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Barranquilla, Colombia
+      </div>
+      <a href="#contact" class="hero-cta">Let's work together</a>
+    </div>
+    <div class="hero-image fade-up" style="transition-delay:0.2s">
+      <div class="hero-photo-wrap">
+        <div class="photo-placeholder">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <span style="font-size:0.7rem;opacity:0.5;max-width:120px;text-align:center">Agrega tu foto aquí</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photo-col fade-up">
+        <div class="photo-placeholder" style="border-radius:120px 120px 0 0; aspect-ratio:3/4;">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:48px;height:48px;opacity:0.3"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <span style="font-size:0.7rem;opacity:0.4">Foto About</span>
+        </div>
+        <div class="about-badge">
+          <span class="big">UGC</span>
+          <span class="small">Creator</span>
+        </div>
+      </div>
+
+      <div class="about-text-col fade-up" style="transition-delay:0.15s">
+        <div class="section-label">About me</div>
+        <h2 class="section-title" style="margin-bottom:20px">WHO<br>I AM</h2>
+        <div class="divider"></div>
+
+        <p class="about-intro">
+          I'm Andrea, a UGC Creator based in Colombia — creative, detail-oriented, and a storytelling lover.
+        </p>
+        <p class="about-body">
+          I create authentic, high-quality content that connects brands with real audiences. My style is natural & aesthetic, clean visuals, relatable and trend-driven — designed to build trust and drive real results for the brands I collaborate with.
+        </p>
+
+        <div class="about-pills">
+          <span class="pill">Natural & Aesthetic</span>
+          <span class="pill">Clean Visuals</span>
+          <span class="pill">Relatable Content</span>
+          <span class="pill">Trend-Driven</span>
+          <span class="pill">Storytelling Lover</span>
+        </div>
+
+        <div class="about-info-grid">
+          <div class="about-info-item">
+            <div class="label">What I Create</div>
+            <div class="value">Skincare routines<br>Product reviews<br>Lifestyle content<br>Voice-over videos<br>GRWM / daily content</div>
+          </div>
+          <div class="about-info-item">
+            <div class="label">My Style</div>
+            <div class="value">Natural & aesthetic<br>Clean visuals<br>Relatable content<br>Trend-driven</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NICHES -->
+<section id="niches">
+  <div class="section-inner">
+    <div class="section-label fade-up">What I cover</div>
+    <h2 class="section-title fade-up">NICHES</h2>
+    <div class="niches-grid">
+      <div class="niche-card fade-up">
+        <span class="niche-icon">🧴</span>
+        <div class="niche-name">Skincare</div>
+      </div>
+      <div class="niche-card fade-up" style="transition-delay:0.05s">
+        <span class="niche-icon">💄</span>
+        <div class="niche-name">Beauty</div>
+      </div>
+      <div class="niche-card fade-up" style="transition-delay:0.1s">
+        <span class="niche-icon">✨</span>
+        <div class="niche-name">Lifestyle</div>
+      </div>
+      <div class="niche-card fade-up" style="transition-delay:0.15s">
+        <span class="niche-icon">🌿</span>
+        <div class="niche-name">Wellness</div>
+      </div>
+      <div class="niche-card fade-up" style="transition-delay:0.2s">
+        <span class="niche-icon">📱</span>
+        <div class="niche-name">Tech</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-label fade-up">My work</div>
+    <h2 class="section-title fade-up">GALLERY</h2>
+
+    <div class="gallery-tabs fade-up">
+      <button class="tab-btn active" data-cat="all">All</button>
+      <button class="tab-btn" data-cat="skincare">Skincare</button>
+      <button class="tab-btn" data-cat="beauty">Beauty</button>
+      <button class="tab-btn" data-cat="lifestyle">Lifestyle</button>
+      <button class="tab-btn" data-cat="tech">Tech</button>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Skincare -->
+      <div class="gallery-item phone-mockup" data-cat="skincare" style="background:linear-gradient(160deg,#4a3020,#2a1a10)">
+        <div class="gallery-overlay"><span>Skincare</span></div>
+      </div>
+      <div class="gallery-item phone-mockup" data-cat="skincare" style="background:linear-gradient(160deg,#3a2515,#1e1008)">
+        <div class="gallery-overlay"><span>Skin Reset</span></div>
+      </div>
+      <!-- Beauty -->
+      <div class="gallery-item phone-mockup" data-cat="beauty" style="background:linear-gradient(160deg,#503020,#301810)">
+        <div class="gallery-overlay"><span>Beauty</span></div>
+      </div>
+      <div class="gallery-item phone-mockup" data-cat="beauty" style="background:linear-gradient(160deg,#3a2010,#221408)">
+        <div class="gallery-overlay"><span>Tonight's look</span></div>
+      </div>
+      <!-- Lifestyle -->
+      <div class="gallery-item phone-mockup" data-cat="lifestyle" style="background:linear-gradient(160deg,#1a1a2e,#0a0a18)">
+        <div class="gallery-overlay"><span>Mini Day</span></div>
+      </div>
+      <div class="gallery-item phone-mockup" data-cat="lifestyle" style="background:linear-gradient(160deg,#2d0d4e,#1a0830)">
+        <div class="gallery-overlay"><span>Gym Day</span></div>
+      </div>
+      <!-- Tech -->
+      <div class="gallery-item phone-mockup" data-cat="tech" style="background:linear-gradient(160deg,#2a2a2a,#141414)">
+        <div class="gallery-overlay"><span>Unboxing</span></div>
+      </div>
+      <div class="gallery-item phone-mockup" data-cat="tech" style="background:linear-gradient(160deg,#1e2a1e,#0e180e)">
+        <div class="gallery-overlay"><span>Review</span></div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:24px; font-size:0.75rem; color:var(--taupe); letter-spacing:0.1em; opacity:0.6;">
+      * Puedes reemplazar estas tarjetas con tus videos/fotos reales
+    </p>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="section-inner">
+    <div class="section-label fade-up" style="text-align:center">Trusted by</div>
+    <h2 class="section-title fade-up" style="text-align:center">BRANDS</h2>
+    <div class="brands-row fade-up">
+      <div class="brand-box">
+        <span>Maleja<br><small style="font-size:0.7rem;opacity:0.6;letter-spacing:0.12em">DISEÑO DE CEJAS</small></span>
+      </div>
+      <div class="brand-box">
+        <span>yesstyle</span>
+      </div>
+      <div class="brand-box" style="border-style:dashed; opacity:0.4;">
+        <span style="font-size:0.8rem;opacity:0.5">Your brand<br>here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-text fade-up">
+        <div class="section-label">Get in touch</div>
+        <h2 class="section-title" style="margin-bottom:20px">LET'S<br>WORK</h2>
+        <div class="divider"></div>
+        <p class="big">
+          Ready to create authentic content that resonates with your audience and drives real results?
+        </p>
+        <a href="mailto:anpamape93@hotmail.com" class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          anpamape93@hotmail.com
+        </a>
+        <a href="#" class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          Instagram
+        </a>
+        <a href="#" class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </div>
+          TikTok
+        </a>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          Barranquilla, Colombia
+        </div>
+      </div>
+
+      <div class="contact-form-col fade-up" style="transition-delay:0.15s">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Your name</label>
+            <input type="text" placeholder="Brand / Name">
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" placeholder="hello@brand.com">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Subject</label>
+          <input type="text" placeholder="Collaboration / UGC content">
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Tell me about your brand and what you're looking for..."></textarea>
+        </div>
+        <button class="submit-btn">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Andrea Marimon</div>
+  <span class="foot-copy">© 2025 Andrea Marimon · UGC Creator · Barranquilla, Colombia</span>
+  <div class="foot-socials">
+    <a href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="#" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Gallery tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat === cat) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
